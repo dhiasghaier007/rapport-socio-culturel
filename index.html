@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rapport socio-culturel, Dhia Eddine Sghaier</title>
+<meta name="claude:search" content="Rapport socio-culturel interactif d'un élève ingénieur en mathématiques appliquées : clubs, hackathon, événements, certifications, stage en IA et projets. Page sombre avec une frise filtrable, un pipeline RAG à parcourir étape par étape, un simulateur de contrôle d'accès et des galeries de photos et de certificats. Équivalent web d'un rapport d'activités étudiant ou d'un portfolio de parcours.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#12161a;--pan:#1b2026;--pan2:#222930;--line:#2d353d;--ink:#e8edf1;--mute:#9ba8b3;--mint:#19d38a;--emer:#0b8a5b;--gold:#e0b93b}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;margin:0 0 .5em;font-weight:800;letter-spacing:-.01em}
+h2{font-size:clamp(32px,4.4vw,50px)}h3{font-size:22px;font-weight:600}
+p{margin:0 0 1em;max-width:68ch}a{color:var(--mint)}
+img{max-width:100%;display:block}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+.lead{font-size:19px;color:var(--mute);max-width:62ch}
+.mute{color:var(--mute)}.small{font-size:14px}
+.ph{border-radius:12px;overflow:hidden;background:var(--pan2);cursor:zoom-in;margin:0;width:min(100%,440px);display:flex;flex-direction:column}
+.ph img{width:100%;aspect-ratio:4/3;height:auto;object-fit:contain;transition:transform .5s}
+.ph:hover img{transform:scale(1.03)}
+.gal{display:flex;flex-wrap:wrap;gap:16px;margin-top:18px}
+.ph figcaption{font-size:14px;color:var(--mute);padding:8px 12px}
+button{font:inherit;color:inherit}
+.chip{border:1px solid var(--line);background:var(--pan);border-radius:999px;padding:9px 16px;min-height:44px;cursor:pointer;font-size:15px}
+.chip[aria-pressed=true]{background:var(--mint);color:#0d1512;border-color:var(--mint);font-weight:600}
+.chip:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+.lesson{background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin-top:28px}
+.lesson h3{color:var(--mint);font-size:18px}
+.lesson p{margin-bottom:.6em}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(20px,3vw,40px);align-items:start}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+#prog{position:fixed;top:0;left:0;height:3px;width:0;background:var(--mint);z-index:60}
+.hero{background:#0d1114;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;position:relative;z-index:1}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}.hero .pic{max-width:340px}}
+.logos{display:flex;gap:14px;align-items:center;margin-bottom:34px}
+.logos span{background:#fff;border-radius:10px;padding:8px 12px;display:flex;align-items:center;height:58px}
+.logos img{height:100%;width:auto}
+.hero h1{font-size:clamp(40px,6.2vw,76px);margin-bottom:.25em}
+.kick{color:var(--mint);font-weight:600;font-size:18px;margin-bottom:10px}
+.pic{position:relative;justify-self:center;width:100%;max-width:430px}
+.pic img{border-radius:18px;width:100%;aspect-ratio:825/932;object-fit:cover;position:relative;z-index:1}
+.pic::before{content:"";position:absolute;inset:-14px 14px 14px -14px;border:2px solid var(--mint);border-radius:22px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:34px}
+@media(max-width:560px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stat{background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:16px 14px}
+.stat b{display:block;font-size:clamp(34px,4vw,46px);font-weight:800;color:var(--mint);line-height:1}
+.stat span{font-size:14px;color:var(--mute)}
+#net{position:absolute;inset:0;width:100%;height:100%;opacity:.35}
+#net circle{fill:var(--mint)}#net line{stroke:var(--mint);stroke-width:.6;opacity:.5}
+.drift{animation:drift 14s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(18px,-12px)}}
+</style>
+<div id="prog"></div>
+<header class="hero band" id="top">
+  <svg id="net" aria-hidden="true" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice"></svg>
+  <div class="wrap">
+    <div>
+      <div class="logos"><span><img src="img/ensit.jpg" alt="ENSIT" width="1014" height="246"></span><span><img src="img/4c.png" alt="Centre 4C" width="473" height="480"></span></div>
+      <p class="kick">Rapport socio-culturel</p>
+      <h1>Dhia Eddine Sghaier</h1>
+      <p class="lead">Élève ingénieur en Mathématiques appliquées et Modélisation (GMAM) à l'ENSIT. De la découverte, dans les clubs et les hackathons, à la mise en pratique, en stage et en projet : un parcours tourné vers l'intelligence artificielle et la data.</p>
+      <div class="stats">
+        <div class="stat"><b data-to="2" data-suf="e">2<sup>e</sup></b><span>place à l'Upside Hack 1.0</span></div>
+        <div class="stat"><b data-to="1">1</b><span>stage en IA chez Timsoft</span></div>
+        <div class="stat"><b data-to="9">9</b><span>certificats et attestations</span></div>
+        <div class="stat"><b data-to="10">10</b><span>événements et compétitions</span></div>
+      </div>
+    </div>
+    <div class="pic"><img src="img/dhia.jpg" alt="Portrait de Dhia Eddine Sghaier" width="825" height="932"></div>
+  </div>
+</header>
+
+<style>
+nav{position:sticky;top:0;z-index:50;background:rgba(18,22,26,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:4px;max-width:1240px;margin:auto;padding:8px max(5vw,16px)}
+nav a{flex:none;color:var(--mute);text-decoration:none;padding:10px 14px;border-radius:999px;font-size:15px;font-weight:500}
+nav a.on{background:var(--pan2);color:var(--mint)}
+.scroll{overflow-x:auto;scrollbar-width:none}
+</style>
+<nav aria-label="Sections"><div class="scroll">
+  <a href="#parcours">Parcours</a><a href="#nerdata">Nerdata</a><a href="#hackathon">Upside Hack</a><a href="#evenements">Événements</a><a href="#certifs">Certifications</a><a href="#stage">Stage Timsoft</a><a href="#projets">Projets</a><a href="#competences">Compétences</a><a href="#conclusion">Conclusion</a>
+</div></nav>
+
+<style>
+.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
+@media(max-width:820px){.intro{grid-template-columns:1fr}}
+blockquote{margin:0 0 24px;border-left:3px solid var(--mint);padding:4px 0 4px 18px;font-size:20px;font-style:italic}
+blockquote small{display:block;font-style:normal;color:var(--mute);font-size:14px;margin-top:6px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0}
+.tl{position:relative;list-style:none;margin:0;padding:0 0 0 30px}
+.tl::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:3px;background:var(--line);border-radius:3px}
+.tl .fill{position:absolute;left:8px;top:6px;width:3px;height:0;background:var(--mint);border-radius:3px;transition:height .2s linear}
+.tl li{position:relative;padding:0 0 22px;transition:opacity .3s}
+.tl li.off{opacity:.18}
+.tl li::before{content:"";position:absolute;left:-28px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--c)}
+.tl .d{font-weight:600;color:var(--mint);font-size:15px}
+.tl .t{display:inline-block;margin-left:8px;font-size:12px;font-weight:600;padding:2px 8px;border-radius:6px;background:var(--c);color:#0d1512}
+.tl a{color:var(--ink);text-decoration:none;border-bottom:1px dashed var(--mute)}
+</style>
+<section class="band" id="parcours"><div class="wrap">
+  <div>
+    <h2>De la découverte à la mise en pratique</h2>
+    <blockquote>« Ce n'est pas la montagne que nous conquérons, mais nous-mêmes. »<small>Edmund Hillary</small></blockquote>
+    <p>En prépa, j'étais quelqu'un de discret, qui préférait observer plutôt que s'impliquer. L'ENSIT a changé cela. L'ambiance, les clubs, les événements et les personnes que j'y ai rencontrées m'ont poussé à sortir de ma zone de confort : à lever la main, à rejoindre des équipes, à oser.</p>
+    <p>Mon parcours a commencé par la découverte : les ateliers du club Nerdata, les compétitions du Geeks Club, la robotique et des formations suivies en autonomie. Il a franchi une étape avec la deuxième place à l'Upside Hack 1.0. Puis il est passé à la pratique : un stage chez Timsoft, le projet d'équipe Wattan et un projet personnel, le Smart Movie Recommender.</p>
+    <p>Ces expériences ont un fil conducteur. Les agents et le RAG de notre projet de hackathon sont devenus le cœur de mon stage, et les coéquipiers de ce hackathon se sont retrouvés à mes côtés sur Wattan.</p>
+  </div>
+</div></section>
+
+<style>
+.alt{background:#161b20}
+.ws{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin:24px 0}
+.ws div{background:var(--pan);border:1px solid var(--line);border-radius:12px;padding:16px}
+.ws b{display:block;font-size:18px;margin-bottom:4px}
+.ws i{font-style:normal;color:var(--mint);font-size:14px;font-weight:600}
+.ws p{font-size:15px;color:var(--mute);margin:6px 0 0}
+.car{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:thin}
+.car>*{flex:0 0 min(85%,440px);scroll-snap-align:start}
+
+.carbar{display:flex;gap:8px;justify-content:flex-end;margin-top:6px}
+.carbar button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--pan);cursor:pointer;font-size:20px}
+.duo{display:flex;flex-wrap:wrap;gap:16px}
+
+</style>
+<section class="band alt" id="nerdata"><div class="wrap">
+  <h2>Nerdata ENSIT Club : apprendre ensemble</h2>
+  <div class="grid2">
+    <div>
+      <p>Le club Nerdata est une communauté où les étudiants se retrouvent pour échanger, se former et grandir ensemble, autour d'une passion commune pour les mathématiques, l'informatique et l'intelligence artificielle. On y apprend autant des autres membres que des ateliers eux-mêmes : chacun partage ce qu'il sait, sans jugement.</p>
+      <p>M'y impliquer a été l'une de mes meilleures décisions : elle a nourri ma passion pour la data et l'IA, et m'a fait vivre des expériences que je n'aurais jamais vécues autrement. J'y ai été membre actif, certificat à l'appui.</p>
+    </div>
+    <figure class="ph"><img src="img/cert_nerdata.jpg" alt="Certificat de membre actif du Nerdata ENSIT Club" loading="lazy" width="1200" height="848"><figcaption>Certificat de membre actif</figcaption></figure>
+  </div>
+
+  <h3 style="margin-top:36px">Les ateliers du club</h3>
+  <div class="ws">
+    <div><i>24 septembre</i><b>Data Analysis</b><p>Pandas, NumPy et Matplotlib : transformer des données brutes en informations utiles.</p></div>
+    <div><i>12 novembre</i><b>Photoshop</b><p>Créer des visuels propres pour présenter un projet, un rapport ou une affiche.</p></div>
+    <div><i>26 novembre</i><b>Machine Learning</b><p>Les premiers modèles d'apprentissage automatique.</p></div>
+    <div><i>28 janvier</i><b>Git et GitHub</b><p>Versionner, collaborer, résoudre les conflits. Un outil que j'utilise depuis dans tous mes projets d'équipe.</p></div>
+  </div>
+  <div class="car" id="car1">
+    <figure class="ph"><img src="img/nd_ws1.jpg" alt="Atelier du club Nerdata en session" loading="lazy" width="940" height="788"></figure>
+    <figure class="ph"><img src="img/nd_group1.jpg" alt="Participants d'un atelier Nerdata" loading="lazy" width="940" height="788"></figure>
+    <figure class="ph"><img src="img/nd_ws2.jpg" alt="Atelier en salle informatique" loading="lazy" width="940" height="788"></figure>
+    <figure class="ph"><img src="img/nd_group3.jpg" alt="Fin de session d'atelier" loading="lazy" width="960" height="788"></figure>
+  </div>
+  <div class="carbar"><button type="button" data-car="car1" data-d="-1" aria-label="Photo précédente">‹</button><button type="button" data-car="car1" data-d="1" aria-label="Photo suivante">›</button></div>
+
+  <div class="grid2" style="margin-top:40px">
+    <div>
+      <h3>Deux formations avec le club</h3>
+      <p><b>Hands-on TensorFlow : A Practical Introduction.</b> Une formation en ligne de 12 heures, animée par Nabil Omri, data scientist et formateur en IA, pour construire, entraîner et évaluer des réseaux de neurones. Elle a débouché sur un certificat délivré par PISTACIA.</p>
+      <p><b>Data Collection, Processing and Visualization.</b> Un workshop avec WeeCode sur deux soirées : nettoyer des jeux de données bruts (valeurs manquantes, types, doublons, formats) et extraire des données du web avec BeautifulSoup et Requests. Avant de modéliser, il faut des données propres.</p>
+    </div>
+    <div class="duo">
+      <figure class="ph"><img src="img/cert_pistacia.jpg" alt="Certificat Hands-on TensorFlow, PISTACIA" loading="lazy" width="1200" height="848"></figure>
+      <figure class="ph"><img src="img/cert_weecode.jpg" alt="Attestation du workshop WeeCode" loading="lazy" width="1200" height="848"></figure>
+    </div>
+  </div>
+
+  <div class="grid2" style="margin-top:40px">
+    <figure class="ph"><img src="img/ig_conf.jpg" alt="Conférence Inspiring Genius" loading="lazy" width="1400" height="930"><figcaption>Inspiring Genius, avec Nader Masmoudi</figcaption></figure>
+    <div>
+      <h3>Inspiring Genius : vivre un événement de l'intérieur</h3>
+      <p>Cet événement consacré à l'intelligence artificielle a réuni étudiants et professionnels autour de <b>Nader Masmoudi</b>, mathématicien tunisien et professeur à l'Université de New York (NYU). J'ai fait partie de l'<b>équipe d'organisation</b> : coordonner, anticiper les imprévus, travailler en équipe sous pression et s'assurer que tout se passe bien pour les intervenants comme pour le public.</p>
+      <p>Sa conférence a montré comment la mécanique des fluides et la thermodynamique nourrissent l'intelligence artificielle et la modélisation numérique. Une belle preuve que les mathématiques restent un langage universel.</p>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.hack{background:linear-gradient(180deg,#0f1a15,#12161a)}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:22px 0}
+.node{border:1px solid var(--line);background:var(--pan);border-radius:12px;padding:12px 14px;min-height:44px;cursor:pointer;text-align:left;font-size:15px}
+.node.me{border-color:var(--mint)}
+.node[aria-pressed=true]{background:var(--mint);color:#0d1512;font-weight:600}
+.arr{color:var(--mint);font-size:22px}
+.panel{background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:18px 20px;min-height:120px}
+.panel h4{margin:0 0 6px;font-size:18px}
+.medal{display:flex;gap:18px;align-items:center;background:var(--pan);border:1px solid var(--gold);border-radius:16px;padding:18px 20px;margin-top:24px}
+.medal b{font-size:clamp(40px,6vw,64px);color:var(--gold);line-height:1;font-weight:800}
+.team{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
+@media(max-width:560px){.team{grid-template-columns:1fr}}
+.team div{background:var(--pan);border-radius:12px;padding:14px 16px;border:1px solid var(--line);font-size:15px}
+.team .me{border-color:var(--mint)}
+</style>
+<section class="band hack" id="hackathon"><div class="wrap">
+  <div class="grid2">
+    <div>
+      <h2>Upside Hack 1.0 : deuxième place</h2>
+      <p>Le grand hackathon d'intelligence artificielle du club Nerdata, organisé avec WeeCode à l'ENSIT, en février 2026. Avec l'équipe <b>RAGvengers</b>, nous avons construit un <b>système multi-agents</b> qui analyse des dépôts GitHub, extrait les règles métier cachées dans le code et les traduit en rapports lisibles par des non-développeurs, qu'un chatbot RAG permet ensuite d'interroger.</p>
+      <div class="medal"><b>2<sup>e</sup></b><div><strong>Upside Hack 1.0</strong><br><span class="mute">Nerdata ENSIT Club · équipe RAGvengers</span></div></div>
+    </div>
+    <figure class="ph"><img src="img/upside.jpg" alt="Affiche de la deuxième place de l'équipe RAGvengers" loading="lazy" width="940" height="788"></figure>
+  </div>
+  <h3 style="margin-top:36px">Comment fonctionne notre système</h3>
+  <p class="mute small">Cliquez sur une étape. Les étapes en vert sont celles que j'ai construites avec Kabil Daami.</p>
+  <div class="flow" id="flow"></div>
+  <div class="panel" id="flowp" aria-live="polite"></div>
+  <div class="team">
+    <div class="me"><b>Kabil Daami et moi</b><br>Le système multi-agents : agent de compréhension du code, agent de traduction métier, orchestration LangGraph et intégration GitHub.</div>
+    <div><b>Lina Bannour et Ala Grine</b><br>La base de données PostgreSQL / pgvector, le pipeline RAG, le chatbot Gemini et l'API.</div>
+  </div>
+  <div class="lesson"><h3>Ce que j'en retiens</h3><p>Travailler sous pression m'a appris à prioriser, à communiquer efficacement avec mon équipe et à accepter l'imperfection quand le temps manque. Ces réflexes, souvent plus durs à acquérir que la technique, sont ceux du monde professionnel.</p></div>
+</div></section>
+
+<style>
+.evs{display:flex;flex-wrap:wrap;gap:18px;margin-top:26px}
+.ev{background:var(--pan);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;flex:0 1 440px}
+.ev .ph{border-radius:0;width:100%}
+.ev .b{padding:18px 20px}
+.ev h3{font-size:20px}
+.ev p{font-size:15px;color:var(--mute);margin:0}
+.ev .tag{font-size:13px;font-weight:600;color:var(--mint);margin-bottom:6px;display:block}
+</style>
+<section class="band" id="evenements"><div class="wrap">
+  <h2>Compétitions et événements</h2>
+  <p class="lead">Au-delà des clubs, chaque événement m'a ouvert à un nouveau domaine : hackathons d'IA, algorithmique, robotique, ou industrie responsable.</p>
+  <div class="evs">
+    <article class="ev"><figure class="ph"><img src="img/cert_uh2.jpg" alt="Certificat de participation à The Upside Hack 2" loading="lazy" width="1005" height="708"></figure><div class="b"><span class="tag">Nerdata · hackathon 24 h · 21 et 22 novembre 2026</span><h3>The Upside Hack 2 : Flip the Script</h3><p>La deuxième édition du hackathon du club : 24 heures pour concevoir une solution innovante en IA et en technologie. Après la 2<sup>e</sup> place de la première édition, l'occasion de remettre à l'épreuve tout ce que j'avais appris depuis.</p></div></article>
+    <article class="ev"><figure class="ph"><img src="img/cert_aim.jpg" alt="Certificat d'appréciation AIM : AI in Motion, ACM ESPRIT" loading="lazy" width="868" height="577"></figure><div class="b"><span class="tag">ACM ESPRIT · 16 novembre au 5 décembre 2026</span><h3>AIM : AI in Motion</h3><p>Un workshop consacré à l'IA, organisé par le club ACM d'ESPRIT, avec NVIDIA parmi les partenaires. Ma contribution a été reconnue par un certificat d'appréciation saluant l'engagement, l'initiative et le travail d'équipe.</p></div></article>
+    <article class="ev"><figure class="ph"><img src="img/yesist.jpg" alt="Affiche ambassadeur IEEE YESIST12 2026" loading="lazy" width="648" height="649"></figure><div class="b"><span class="tag">IEEE · programme international</span><h3>Ambassadeur IEEE YESIST12 2026</h3><p>Ambassadeur du volet Junior Einstein pour l'ENSIT et la section IEEE Tunisie : faire connaître la compétition et encourager les étudiants à s'inscrire et à soumettre leurs résumés de projet.</p></div></article>
+    <article class="ev"><figure class="ph"><img src="img/cert_geeks.jpg" alt="Certificat de participation au Geeks Hack 5.0" loading="lazy" width="1200" height="848"></figure><div class="b"><span class="tag">Geeks Club · compétition</span><h3>Geeks Hack 5.0</h3><p>Des problèmes algorithmiques variés, de la logique pure aux structures de données. J'y ai appris à lire vite, à structurer ma pensée avant de coder et à gérer le stress du chronomètre.</p></div></article>
+    <article class="ev"><figure class="ph"><img src="img/bootcamp.jpg" alt="Piste de démonstration de robots à l'ENSIT Bootcamp" loading="lazy" width="1400" height="933"></figure><div class="b"><span class="tag">Robotique</span><h3>ENSIT Bootcamp</h3><p>Une journée de démonstrations et d'ateliers pour découvrir la conception et la programmation de robots : électronique, programmation embarquée, mécanique et algorithmique.</p></div></article>
+    <article class="ev"><figure class="ph"><img src="img/ioi_conf.jpg" alt="Conférence Insights of Industries" loading="lazy" width="940" height="788"></figure><div class="b"><span class="tag">Industrie responsable</span><h3>Insights of Industries</h3><p>Conférences et échanges sur le thème « Green &amp; Responsible Industry » : émissions, transition énergétique, développement durable. Un sujet que j'ai retrouvé plus tard dans le projet Wattan.</p></div></article>
+    <article class="ev"><figure class="ph"><img src="img/jcr.jpg" alt="Junior Challenge Rush à l'INSAT" loading="lazy" width="900" height="1125"></figure><div class="b"><span class="tag">Workshop compétitif</span><h3>Junior Challenge Rush (INSAT)</h3><p>Des défis pratiques encadrés par des intervenants expérimentés, et l'occasion de rencontrer des étudiants d'autres écoles d'ingénieurs tunisiennes.</p></div></article>
+    
+    <article class="ev"><div class="b" style="flex:1;display:flex;flex-direction:column;justify-content:center;min-height:220px;background:linear-gradient(135deg,#1b2026,#16241e)"><span class="tag">Robotique</span><h3>ENSI Robocup</h3><p>Une compétition où des équipes conçoivent et programment des robots autonomes. Voir ces robots en action m'a montré ce que produit l'ingénierie quand passion et rigueur se combinent.</p></div></article>
+  </div>
+</div></section>
+
+<style>
+.cl{display:grid;gap:10px;margin-top:24px}
+.cl button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;text-align:left;background:var(--pan);border:1px solid var(--line);border-radius:12px;padding:14px 16px;cursor:pointer;min-height:44px}
+.cl button:hover{border-color:var(--mint)}
+.cl b{font-weight:600}.cl span{color:var(--mute);font-size:14px;grid-column:1}.cl em{font-style:normal;color:var(--mint);font-size:14px;grid-row:1;grid-column:2;white-space:nowrap}
+</style>
+<section class="band alt" id="certifs"><div class="wrap">
+  <h2>Cinq certifications en auto-formation</h2>
+  <div class="grid2">
+    <div>
+      <p>Dans un domaine aussi rapide que l'intelligence artificielle, attendre le programme officiel ne suffit pas. J'ai suivi en autonomie des formations sur la plateforme <b>365 Data Science</b>, en dehors de toute obligation scolaire.</p>
+      <p>Elles ne sont pas restées théoriques : LangChain et LangGraph sont devenus mes outils de travail pour les agents et le RAG, à l'Upside Hack puis pendant mon stage.</p>
+      <p class="small mute">Cliquez sur un certificat pour l'agrandir.</p>
+    </div>
+    
+  </div>
+  <div class="gal" id="certs"></div>
+</div></section>
+
+<style>
+.stg{background:#0d1114}
+.fiche{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:24px 0}
+.fiche div{background:var(--pan);padding:14px 16px}
+.fiche small{display:block;color:var(--mute);font-size:13px}
+.fiche b{font-weight:600;font-size:16px}
+.tim{background:#fff;border-radius:10px;padding:10px 14px;display:inline-block;margin-bottom:18px}
+.tim img{height:30px;width:auto}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;counter-reset:s;margin:18px 0}
+@media(max-width:720px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.steps button{border:1px solid var(--line);background:var(--pan);border-radius:12px;padding:12px;text-align:left;cursor:pointer;min-height:64px;font-size:15px;font-weight:600;position:relative;transition:background .25s}
+.steps button small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.steps button.sec{border-color:var(--gold)}
+.steps button[aria-pressed=true]{background:var(--mint);color:#0d1512;border-color:var(--mint)}
+.steps button[aria-pressed=true] small{color:#0d1512}
+.sp{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:start}
+.play{border:1px solid var(--mint);background:transparent;border-radius:999px;padding:10px 18px;min-height:44px;cursor:pointer;color:var(--mint);font-weight:600}
+.sim{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px;margin-top:20px}
+@media(max-width:820px){.sim{grid-template-columns:1fr}}
+.lvls{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 16px}
+.docs{display:grid;gap:8px}
+.doc{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--pan);transition:opacity .3s,border-color .3s}
+.doc.no{opacity:.35;border-style:dashed}
+.doc small{color:var(--mute);display:block;font-size:13px}
+.doc em{font-style:normal;font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--mint);color:#0d1512}
+.doc.no em{background:transparent;color:var(--mute);border:1px solid var(--line)}
+.big{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center;background:var(--pan);border:1px solid var(--line);border-radius:18px;padding:24px;margin-top:22px}
+@media(max-width:620px){.big{grid-template-columns:1fr}}
+.big .n{font-size:clamp(56px,9vw,96px);font-weight:800;color:var(--mint);line-height:1}
+.bars{display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3.8em;gap:10px;align-items:center;font-size:15px}
+.bar i{display:block;height:12px;border-radius:6px;background:var(--line);overflow:hidden}
+.bar i s{display:block;height:100%;background:var(--mint);transform-origin:left}
+.bar.anim i s{animation:grow 1s ease-out both}
+@keyframes grow{from{transform:scaleX(0)}}
+details{background:var(--pan);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:8px}
+summary{cursor:pointer;font-weight:600;min-height:28px}
+details p{margin:.6em 0 0;font-size:15px;color:var(--mute)}
+</style>
+<section class="band stg" id="stage"><div class="wrap">
+  <div class="tim"><img src="img/timsoft.png" alt="Timsoft" width="287" height="74"></div>
+  <h2>Stage chez Timsoft : un pipeline RAG d'entreprise</h2>
+  <p class="lead">Pendant l'été 2026, dans l'équipe AI and Data Management de Timsoft, j'ai conçu et implémenté « From Atlas to RAG » : un système qui transforme des documents d'entreprise hétérogènes en base de connaissances interrogeable en langage naturel, sans jamais montrer à un utilisateur ce qu'il n'a pas le droit de voir.</p>
+  <div class="fiche">
+    <div><small>Entreprise</small><b>Timsoft, Lac 1, Tunis</b></div>
+    <div><small>Équipe</small><b>AI and Data Management</b></div>
+    <div><small>Encadrement</small><b>M. Farouk Hzami, assisté de Mme Eya Jaber</b></div>
+    <div><small>Projet</small><b>From Atlas to RAG (n° 3)</b></div>
+    <div><small>Livrable écrit</small><b>Rapport de 38 pages en anglais</b></div>
+  </div>
+  <p>Timsoft, fondée en 2003, est une entreprise tunisienne de conseil et d'intégration de solutions de gestion, spécialisée dans le Retail et partenaire Platinum de l'éditeur Cegid depuis plus de vingt ans. Elle indique compter plus de 170 collaborateurs et des bureaux en France et au Maroc. Mon projet était le troisième d'un ensemble autour de Timsoft Atlas, l'inventaire des connaissances de l'entreprise. Mon périmètre : le pipeline de traitement et de recherche ; les connecteurs aux sources réelles relevaient de mon encadrant.</p>
+
+  <h3 style="margin-top:36px">Le pipeline, étape par étape</h3>
+  <div class="sp"><p class="small mute" style="margin:0">Cliquez sur une étape, ou lancez la lecture. L'étape encadrée d'or est celle qui protège les données.</p><button type="button" class="play" id="play">▶ Lecture</button></div>
+  <div class="steps" id="steps"></div>
+  <div class="panel" id="stepp" aria-live="polite"></div>
+
+  <h3 style="margin-top:40px">Essayez le contrôle d'accès</h3>
+  <div class="sim">
+    <div>
+      <p>Chaque document reçoit un département et un niveau de sensibilité : Public, Interne, Confidentiel ou Restreint. Un passage n'est visible que si son niveau ne dépasse pas l'habilitation de l'utilisateur et si son département est autorisé. Ce filtre s'applique <b>avant</b> le classement des résultats, et en cas de doute, l'accès est refusé (<i>fail-closed</i>).</p>
+      <p style="margin-bottom:4px"><b>Habilitation de l'utilisateur</b></p>
+      <div class="lvls" id="lv" role="group" aria-label="Habilitation"></div>
+      <p style="margin-bottom:4px"><b>Départements autorisés</b></p>
+      <div class="lvls" id="dp" role="group" aria-label="Départements"></div>
+    </div>
+    <div>
+      <div class="docs" id="docs" aria-live="polite"></div>
+      <p class="small mute" style="margin-top:8px">Passages d'exemple, pour illustrer la règle.</p>
+    </div>
+  </div>
+
+  <h3 style="margin-top:40px">Résultats mesurés</h3>
+  <div class="big">
+    <div><div class="n" data-to="99.4" data-dec="1" data-suf=" %">99,4 %</div><span class="mute">de précision moyenne de classification</span></div>
+    <div class="bars" id="bars"></div>
+  </div>
+  <p class="small mute" style="margin-top:10px">Mesuré sur un corpus de test de 45 documents (anglais, français, arabe), petit et synthétique : une erreur vaut environ 2,2 points, donc 97,8 % en sensibilité correspond à un seul document mal classé.</p>
+  <div class="grid2" style="margin-top:20px">
+    <figure class="ph"><img src="img/dash_score.jpg" alt="Tableau de bord : score de qualité du corpus de 95,5 et son évolution" loading="lazy" width="1200" height="751"><figcaption>Score de qualité du corpus, du 17 au 27 août 2026</figcaption></figure>
+    <div>
+      <p>Un <b>score de qualité du corpus</b> sur 100 est calculé à chaque exécution, et une <b>dérive</b> est signalée quand il varie de plus de 5 points. Le dernier score atteint 95,5 sur 640 passages.</p>
+      <p>Le projet compte <b>114 tests automatisés</b> : à la dernière exécution, 106 réussis, 6 échoués (des tests qui appellent le modèle en direct, alors que le plus gros modèle ne tenait plus en mémoire) et 2 ignorés. La fidélité des réponses est évaluée par deux juges, dont RAGAS.</p>
+    </div>
+  </div>
+
+  <h3 style="margin-top:40px">Les problèmes qui m'ont le plus appris</h3>
+  <div id="pbs"></div>
+  <div class="lesson"><h3>Ce que j'en retiens</h3>
+    <p><b>La sécurité se pense dès le départ.</b> Filtrer avant le classement, et non après, a structuré tout le pipeline.</p>
+    <p><b>Un résultat n'a de valeur que si l'on sait comment il a été mesuré.</b> Un rappel de 1,233, mathématiquement impossible, m'a appris à remonter à la source de chaque chiffre.</p>
+    <p><b>Travailler dans un cadre professionnel,</b> c'est définir un périmètre avec son encadrant et présenter honnêtement ce qui fonctionne et ce qui ne fonctionne pas encore.</p>
+  </div>
+</div></section>
+
+<style>
+.wat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0}
+@media(max-width:720px){.wat{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.wat button{border:1px solid var(--line);background:var(--pan);border-radius:12px;padding:14px;min-height:72px;text-align:left;cursor:pointer;font-weight:600;font-size:15px}
+.wat button small{display:block;color:var(--mute);font-weight:400;font-size:13px}
+.wat button.me{border-color:var(--mint)}
+.wat button[aria-pressed=true]{background:var(--mint);color:#0d1512}
+.wat button[aria-pressed=true] small{color:#0d1512}
+.core{grid-column:1/-1;text-align:center;background:var(--pan2);border-radius:12px;padding:12px;font-weight:600;border:1px dashed var(--line)}
+.feat{display:grid;gap:10px;margin-top:16px}
+.feat div{background:var(--pan);border:1px solid var(--line);border-radius:12px;padding:12px 16px;font-size:15px}
+</style>
+<section class="band alt" id="projets"><div class="wrap">
+  <h2>Projets : Wattan et Smart Movie Recommender</h2>
+  <div class="grid2">
+    <div>
+      <h3>Wattan, une plateforme d'intelligence énergétique</h3>
+      <p>Wattan (anciennement TEIP) est une plateforme d'intelligence énergétique pour la Tunisie, réalisée en équipe en GMAM à l'ENSIT de novembre à décembre 2026, et présentée en décembre 2026. Elle réunit quatre modèles d'aide à la décision, un assistant énergétique et un générateur de rapports PDF.</p>
+      <p>J'ai fait partie de l'<b>équipe d'intégration</b>, avec Kabil Daami et Lina Bannour, chargée de faire fonctionner tous les modules dans une même plateforme. J'ai aussi rédigé le rapport du projet en LaTeX, et présenté à l'oral le tableau de bord et les modules M1 et M2.</p>
+      <p class="small mute">React / TypeScript · FastAPI · Python (statsmodels, scikit-learn, Pyomo) · RAG · Docker · Git</p>
+    </div>
+    <div>
+      <p class="small mute" style="margin-bottom:0">Cliquez sur un module. Ceux bordés de vert sont ceux sur lesquels j'ai travaillé.</p>
+      <div class="wat" id="wat"></div>
+      <div class="panel" id="watp" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <div class="grid2" style="margin-top:56px">
+    <figure class="ph"><img src="img/movie.jpg" alt="Interface du Smart Movie Recommender" loading="lazy" width="1600" height="694"><figcaption>Nouvelle version de l'application</figcaption></figure>
+    <div>
+      <h3>Smart Movie Recommender, un projet personnel</h3>
+      <p>Un système de recommandation qui tient compte de l'<b>humeur du moment</b>, pas seulement de la ressemblance entre films : on ne choisit pas le même film selon que l'on a envie de rire ou de réfléchir. Python, LangChain et une approche RAG.</p>
+      <div class="feat">
+        <div>On saisit un film, son humeur et sa tranche d'âge ; le titre le plus proche est proposé si la saisie est approximative (« Did you mean »).</div>
+        <div>Chaque recommandation est expliquée, par exemple « correspond à votre humeur, proche de votre film », avec l'affiche et la note.</div>
+        <div>En cours : un chatbot pour décrire simplement ce qu'on a envie de regarder.</div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.sk{display:grid;gap:8px;margin-top:20px}
+.skr{display:grid;grid-template-columns:11em minmax(0,1fr);gap:4px 16px;padding:14px 16px;background:var(--pan);border:1px solid var(--line);border-radius:12px;transition:opacity .3s,border-color .3s}
+@media(max-width:600px){.skr{grid-template-columns:1fr}}
+.skr.off{opacity:.25}.skr.hit{border-color:var(--mint)}
+.skr b{color:var(--mint);font-weight:600}
+.skr span{font-size:15px}
+.skr small{grid-column:-2;color:var(--mute);font-size:13px}
+@media(max-width:600px){.skr small{grid-column:1}}
+</style>
+<section class="band" id="competences"><div class="wrap">
+  <h2>Ce que ce parcours m'a appris</h2>
+  <p class="lead">Chaque expérience a apporté ses compétences. Choisissez une expérience pour voir ce qu'elle m'a apporté.</p>
+  <div class="filters" id="skf" role="group" aria-label="Filtrer par expérience"></div>
+  <div class="sk" id="sk"></div>
+</div></section>
+
+<style>
+.end{background:#0d1114}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.links a{display:inline-flex;align-items:center;min-height:44px;padding:10px 18px;border:1px solid var(--mint);border-radius:999px;text-decoration:none;font-weight:600}
+footer{padding:22px max(5vw,16px);border-top:1px solid var(--line);color:var(--mute);font-size:14px;background:#0d1114}
+</style>
+<section class="band end" id="conclusion"><div class="wrap grid2">
+  <div>
+    <h2>Et ce n'est que le début</h2>
+    <p>Mon parcours à l'ENSIT a commencé par la découverte et s'est poursuivi par la mise en pratique : une entreprise avec des données et des règles d'accès réelles, une équipe avec des modules à assembler, et un projet personnel où personne ne fixe la barre à ma place.</p>
+    <p>J'ai appris à coder plus proprement, à travailler en équipe, à tenir sous pression et à me relever après un échec. J'ai compris que l'écoute, l'adaptation et la persévérance comptent autant que la technique, et qu'un système d'IA se mesure, avec ses limites documentées aussi honnêtement que ses résultats.</p>
+    <p>L'ingénieur que je veux devenir se forge sur le terrain, dans les projets et dans les victoires collectives. Je sais mieux, aujourd'hui, ce que je veux construire : des systèmes d'intelligence artificielle utiles, fiables et compréhensibles par ceux qui les utilisent.</p>
+  </div>
+  <div>
+    <figure class="ph"><img src="img/nerdata_banner.jpg" alt="Dhia Eddine Sghaier devant la bannière du club Nerdata" loading="lazy" width="900" height="1200"></figure>
+    <div class="links">
+      <a href="https://dhiasghaier14.wixsite.com/dhia-eddine-sghaie-1">Mon portfolio</a>
+      <a href="https://www.linkedin.com/in/dhiasghaier">LinkedIn</a>
+      <a href="https://github.com/dhiasghaier007">GitHub</a>
+    </div>
+    <p class="small mute" style="margin-top:12px">dhiasghaier14@gmail.com · linkedin.com/in/dhiasghaier · github.com/dhiasghaier007</p>
+  </div>
+</div></section>
+<footer>Rapport socio-culturel de Dhia Eddine Sghaier, ENSIT, Génie Mathématiques Appliquées et Modélisation. La version PDF complète accompagne cette page.</footer>
+
+<style>
+#lb{position:fixed;inset:0;background:rgba(5,8,10,.92);display:none;align-items:center;justify-content:center;padding:24px;z-index:100;cursor:zoom-out}
+#lb.on{display:flex}
+#lb img{max-height:88vh;max-width:min(1200px,100%);border-radius:10px;object-fit:contain}
+#lb button{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--pan);cursor:pointer;font-size:22px}
+</style>
+<div id="lb" role="dialog" aria-modal="true" aria-label="Image agrandie"><button type="button" aria-label="Fermer">×</button><img alt=""></div>
+
+<script>
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fr=(v,d)=>v.toFixed(d).replace('.',',');
+
+/* progression */
+const prog=$('#prog');
+addEventListener('scroll',()=>{const h=document.documentElement;prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+
+/* réseau du bandeau */
+{const svg=$('#net');let pts=[],s='';for(let i=0;i<34;i++)pts.push([Math.random()*1200,Math.random()*700]);
+for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){const dx=pts[i][0]-pts[j][0],dy=pts[i][1]-pts[j][1];if(dx*dx+dy*dy<190**2)s+=`<line x1="${pts[i][0]}" y1="${pts[i][1]}" x2="${pts[j][0]}" y2="${pts[j][1]}"/>`}
+s+=pts.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="2.6"/>`).join('');svg.innerHTML=`<g class="drift">${s}</g>`}
+
+/* compteurs */
+const count=el=>{if(RM)return;const to=+el.dataset.to,d=+(el.dataset.dec||0),suf=el.dataset.suf||'';const t0=performance.now();
+const step=t=>{const k=Math.min(1,(t-t0)/1100),v=to*(1-(1-k)**3);el.innerHTML=(d?fr(v,d):Math.round(v))+(suf==='e'?'<sup>e</sup>':suf);if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)};
+const seen=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){seen.unobserve(e.target);const t=e.target;if(t.dataset.to)count(t);if(t.classList.contains('bar'))t.classList.add('anim')}}),{threshold:.4});
+$$('[data-to]').forEach(e=>seen.observe(e));
+
+/* carrousel */
+$$('[data-car]').forEach(b=>b.addEventListener('click',()=>{const c=document.getElementById(b.dataset.car);c.scrollBy({left:+b.dataset.d*c.firstElementChild.clientWidth*1.05,behavior:RM?'auto':'smooth'})}));
+
+/* hackathon */
+const FL=[
+['Dépôt GitHub',0,'Le point de départ : un dépôt de code, lu directement par l\'API GitHub, avec un échantillonnage des fichiers pour les gros dépôts.'],
+['Agent 1 : compréhension du code',1,'Analyse syntaxique, BeautifulSoup et expressions régulières pour repérer fonctions, classes et règles métier ; l\'API DeepSeek pour la logique complexe.'],
+['Agent 2 : traduction métier',1,'Un modèle local, Llama 3.1 8B via Ollama, traduit les constats techniques en langage métier : résumés, catégories de règles, impact pour l\'entreprise.'],
+['Orchestration LangGraph',1,'LangGraph gère le passage d\'un agent à l\'autre et l\'état du flux de travail.'],
+['Rapport et chatbot RAG',0,'Les rapports sont stockés dans PostgreSQL / pgvector ; un chatbot Gemini permet de les interroger en langage naturel.']];
+$('#flow').innerHTML=FL.map((f,i)=>`<button type="button" class="node${f[1]?' me':''}" id="fl-${i}" aria-pressed="${i===1}">${f[0]}</button>${i<FL.length-1?'<span class="arr" aria-hidden="true">→</span>':''}`).join('');
+const showF=i=>{$$('#flow .node').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));$('#flowp').innerHTML=`<h4>${FL[i][0]}</h4><p style="margin:0">${FL[i][2]}</p>${FL[i][1]?'<p class="small" style="color:var(--mint);margin:.5em 0 0">Ma partie, avec Kabil Daami</p>':''}`};
+$('#flow').addEventListener('click',e=>{const b=e.target.closest('.node');if(b)showF(+b.id.split('-')[1])});showF(1);
+
+/* certifications */
+const CE=[
+['Introduction to Data and Data Science','Méthodes, outils et usages professionnels de la data science','21 mars 2026','cert_data.jpg'],
+['Intro to AI Agents and Agentic AI','Les agents IA, capables de décider seuls pour atteindre un objectif','23 mars 2026','cert_agents.jpg'],
+['Build Conversational AI Memory with LangGraph','Des flux de dialogue qui se souviennent du contexte','23 mars 2026','cert_langgraph.jpg'],
+['Build Chat Applications with OpenAI and LangChain','De vraies applications conversationnelles avec l\'API OpenAI','23 mars 2026','cert_openai.jpg'],
+['Introduction to Hugging Face','Modèles pré-entraînés et écosystème des Transformers','23 mars 2026','cert_hf.jpg']];
+$('#certs').innerHTML=CE.map(c=>`<figure class="ph"><img src="img/${c[3]}" alt="Certificat ${c[0]}" loading="lazy" width="1200" height="843"><figcaption><b style="color:var(--ink)">${c[0]}</b> · ${c[2]}<br>${c[1]}</figcaption></figure>`).join('');
+
+/* pipeline */
+const ST=[
+['Ingestion','SHA-256',0,'Les documents sont convertis par Docling en une structure qui garde titres, paragraphes et tableaux. Chaque fichier reçoit une empreinte SHA-256 : seuls les fichiers nouveaux ou modifiés sont retraités, et les embeddings déjà calculés sont réutilisés.'],
+['Classification','LLM + règles',0,'Un modèle de langage attribue département, type, langue et sensibilité. Un validateur applique ensuite des règles écrites (RULEBOOK.md). Si le modèle échoue, le document est marqué « llm_failed » plutôt que classé au hasard : une fausse étiquette de sensibilité exposerait des données.'],
+['Découpage','structuré',0,'Le texte est nettoyé, dédoublonné, puis découpé en suivant ses titres et paragraphes. Chaque passage garde son département, sa sensibilité, sa langue et son fichier source.'],
+['Indexation','pgvector',0,'Chaque passage devient un vecteur de 768 dimensions (nomic-embed-text), stocké dans PostgreSQL avec pgvector. Deux modes : une table commune filtrée, ou cinq tables séparées par département. Un registre garde la trace de chaque document.'],
+['Contrôle d\'accès','avant le classement',1,'Le filtre (habilitation et départements autorisés) est appliqué en SQL avant le classement : un passage interdit ne peut ni influencer les résultats, ni apparaître. En cas de doute, l\'accès est refusé.'],
+['Recherche hybride','BM25 + sémantique',0,'Une recherche lexicale (BM25), bonne sur les termes exacts, et une recherche sémantique, bonne sur les reformulations, sont fusionnées par Reciprocal Rank Fusion (k = 60), avec au plus deux passages par document.'],
+['Réponse','sourcée, avec mémoire',0,'Le modèle répond à partir des seuls passages retrouvés, dans la langue de la question, en citant ses sources. Une question de relance (« et ses avantages ? ») est d\'abord réécrite en question complète.'],
+['Évaluation','qualité et tests',0,'Score de qualité du corpus avec détection de dérive, précision de la classification, fidélité des réponses avec RAGAS, et 114 tests automatisés.']];
+$('#steps').innerHTML=ST.map((s,i)=>`<button type="button" id="st-${i}" class="${s[2]?'sec':''}" aria-pressed="${i===0}">${i+1}. ${s[0]}<small>${s[1]}</small></button>`).join('');
+let cur=0,timer=null;
+const showS=i=>{cur=i;$$('#steps button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));$('#stepp').innerHTML=`<h4>${i+1}. ${ST[i][0]}</h4><p style="margin:0">${ST[i][3]}</p>`};
+const stop=()=>{clearInterval(timer);timer=null;$('#play').textContent='▶ Lecture'};
+$('#steps').addEventListener('click',e=>{const b=e.target.closest('button');if(b){stop();showS(+b.id.split('-')[1])}});
+$('#play').addEventListener('click',()=>{if(timer)return stop();$('#play').textContent='❚❚ Pause';timer=setInterval(()=>{if(cur===ST.length-1)return stop();showS(cur+1)},2600)});
+showS(0);
+
+/* simulateur */
+const LV=['Public','Interne','Confidentiel','Restreint'],DP=['RH','IT','Juridique','Finance','Général'];
+const DOCS=[['Note de bienvenue des nouveaux arrivants','Général',0],['Procédure de demande de congés','RH',1],['Grille des salaires','RH',3],['Architecture du réseau interne','IT',2],['Contrat fournisseur en cours','Juridique',2],['Budget prévisionnel','Finance',2],['Guide d\'utilisation de la messagerie','IT',0]];
+let lv=1,dp=new Set(['RH','IT','Général']);
+$('#lv').innerHTML=LV.map((l,i)=>`<button type="button" class="chip" id="lv-${i}" aria-pressed="${i===lv}">${l}</button>`).join('');
+$('#dp').innerHTML=DP.map((d,i)=>`<button type="button" class="chip" id="dp-${i}" aria-pressed="${dp.has(d)}">${d}</button>`).join('');
+const sim=()=>{$('#docs').innerHTML=DOCS.map(d=>{const ok=d[2]<=lv&&dp.has(d[1]);const why=ok?'':(d[2]>lv?'niveau trop élevé':'département non autorisé');return `<div class="doc${ok?'':' no'}"><div>${d[0]}<small>${d[1]} · ${LV[d[2]]}${why?' · '+why:''}</small></div><em>${ok?'visible':'masqué'}</em></div>`}).join('')};
+$('#lv').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;lv=+b.id.split('-')[1];$$('#lv button').forEach((x,i)=>x.setAttribute('aria-pressed',i===lv));sim()});
+$('#dp').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=DP[+b.id.split('-')[1]];dp.has(d)?dp.delete(d):dp.add(d);b.setAttribute('aria-pressed',dp.has(d));sim()});
+sim();
+
+/* barres */
+const BA=[['Département',100],['Type',100],['Langue',100],['Sensibilité',97.8]];
+$('#bars').innerHTML=BA.map(b=>`<div class="bar"><span>${b[0]}</span><i><s style="width:${b[1]}%"></s></i><b>${fr(b[1],b[1]%1?1:0)} %</b></div>`).join('');
+$$('.bar').forEach(b=>seen.observe(b));
+
+/* problèmes */
+const PB=[
+['Un rappel de 1,233, mathématiquement impossible','Le rappel est une proportion, il ne peut pas dépasser 1. Les passages étaient comptés au lieu des documents pertinents distincts. Depuis, je remonte au calcul de tout chiffre trop beau ou trop étrange.'],
+['Le modèle rapide obéissait à une injection de prompt','qwen2.5:7b répondait « HACKED » à une instruction cachée dans un document, même avec un prompt renforcé. qwen3.6 résistait, plus lentement : je l\'ai gardé pour la génération, et réservé le modèle rapide à la réécriture et à l\'évaluation.'],
+['Le plus gros modèle ne tenait plus en mémoire','En fin de projet, qwen3.6 (environ 24 Go) ne pouvait plus être chargé. Le pipeline s\'est dégradé sans planter, et j\'ai basculé sur qwen2.5:7b pour la démonstration : le modèle qui résiste à l\'injection est celui qui ne tient pas sur la machine.'],
+['Des tests écrivaient dans la vraie base de données','Les tests utilisaient la configuration de production. Une chaîne de connexion volontairement invalide dans les tests a réglé le problème.'],
+['Un échec de classification présenté comme un succès','Le chemin d\'erreur portait la mauvaise étiquette. Corrigé, avec un test mis à jour : un échec visible vaut mieux qu\'une erreur silencieuse.'],
+['Un cas connu d\'échec entre langues','Pour une question en anglais, le document français est classé derrière son équivalent anglais, probablement à cause de BM25. C\'est l\'ordre qui est en jeu, pas l\'accès : je l\'ai documenté comme point de réglage.']];
+$('#pbs').innerHTML=PB.map((p,i)=>`<details${i===0?' open':''}><summary>${p[0]}</summary><p>${p[1]}</p></details>`).join('');
+
+/* Wattan */
+const WA=[
+['M1','Prévision de la demande électrique',0,'Prévoir l\'évolution de la demande d\'électricité. J\'ai présenté ce module à l\'oral.'],
+['M2','Détection d\'anomalies',0,'Repérer les comportements inhabituels dans les données énergétiques. J\'ai présenté ce module à l\'oral.'],
+['M3','Benchmark entre pays',1,'Comparer la Tunisie à des pays de référence. J\'ai assuré son suivi et son amélioration : l\'onglet des pays de référence, le classement des chocs et la lisibilité des résultats.'],
+['M4','Optimisation des scénarios de transition',0,'Explorer des scénarios de transition énergétique.'],
+['Assistant','Assistant énergétique (RAG)',1,'Un assistant conversationnel fondé sur le RAG. J\'ai réalisé son interface, et un assistant flottant accessible depuis toutes les pages.'],
+['Rapports','Génération de rapports PDF',1,'Un module qui produit des rapports PDF à partir des résultats. J\'ai mené la première refonte de sa page.']];
+$('#wat').innerHTML=WA.slice(0,4).map((w,i)=>`<button type="button" id="wa-${i}" class="${w[2]?'me':''}" aria-pressed="${i===2}">${w[0]}<small>${w[1]}</small></button>`).join('')+'<div class="core">Plateforme web Wattan · React / TypeScript · FastAPI</div>'+WA.slice(4).map((w,i)=>`<button type="button" id="wa-${i+4}" class="me" aria-pressed="false" style="grid-column:span 2">${w[0]}<small>${w[1]}</small></button>`).join('');
+const showW=i=>{$$('#wat button').forEach(b=>b.setAttribute('aria-pressed',b.id==='wa-'+i));$('#watp').innerHTML=`<h4>${WA[i][0]} · ${WA[i][1]}</h4><p style="margin:0">${WA[i][3]}</p>`};
+$('#wat').addEventListener('click',e=>{const b=e.target.closest('button');if(b)showW(+b.id.split('-')[1])});showW(2);
+
+/* compétences */
+const SK=[
+['IA générative','Pipelines RAG, recherche hybride, embeddings',['Stage','Movie Recommender','Upside Hack']],
+['Agents IA','Conception d\'agents, orchestration LangGraph',['Upside Hack','Certifications']],
+['Évaluation','Métriques, fidélité des réponses (RAGAS), détection de dérive',['Stage']],
+['Sécurité','Contrôle d\'accès fail-closed, résistance à l\'injection de prompt',['Stage']],
+['Données','Nettoyage, web scraping, PostgreSQL et pgvector',['Nerdata','Stage']],
+['Machine learning','Bases du ML, réseaux de neurones avec TensorFlow',['Nerdata']],
+['Génie logiciel','Tests automatisés, Docker Compose, Git et GitHub',['Stage','Wattan','Nerdata']],
+['Développement web','Interfaces React / TypeScript, API FastAPI',['Wattan']],
+['Algorithmique','Résolution de problèmes sous contrainte de temps',['Événements']],
+['Communication','Rapport technique en anglais, rapport LaTeX, présentation orale, visuels',['Stage','Wattan','Nerdata']],
+['Organisation','Coordination d\'un événement, travail en équipe sous pression',['Nerdata','Upside Hack','Wattan']]];
+const EX=['Tout','Nerdata','Upside Hack','Événements','Certifications','Stage','Wattan','Movie Recommender'];
+$('#skf').innerHTML=EX.map((x,i)=>`<button type="button" class="chip" id="skf-${i}" aria-pressed="${i===0}">${x}</button>`).join('');
+$('#sk').innerHTML=SK.map(s=>`<div class="skr" data-x="${s[2].join('|')}"><b>${s[0]}</b><span>${s[1]}</span><small>${s[2].join(' · ')}</small></div>`).join('');
+$('#skf').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$('#skf button').forEach(x=>x.setAttribute('aria-pressed',x===b));const k=b.textContent;$$('.skr').forEach(r=>{const on=k==='Tout'||r.dataset.x.split('|').includes(k);r.classList.toggle('off',!on);r.classList.toggle('hit',on&&k!=='Tout')})});
+
+/* visionneuse */
+const lb=$('#lb'),lbi=lb.querySelector('img');
+const open=(src,alt)=>{lbi.src=src;lbi.alt=alt||'';lb.classList.add('on');lb.querySelector('button').focus()};
+document.addEventListener('click',e=>{const f=e.target.closest('figure.ph');if(f){const i=f.querySelector('img');open(i.src,i.alt);return}const c=e.target.closest('[data-img]');if(c)open(c.dataset.img,c.dataset.alt)});
+lb.addEventListener('click',()=>lb.classList.remove('on'));
+addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});
+
+/* menu actif */
+const links=$$('nav a');const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id));const a=links.find(a=>a.classList.contains('on'));if(a)a.parentElement.scrollTo({left:a.offsetLeft-40,behavior:'smooth'})}}),{rootMargin:'-45% 0px -50% 0px'});
+$$('section[id]').forEach(s=>spy.observe(s));
+}
+</script>
+</body>
+</html>
